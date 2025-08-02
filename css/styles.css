@@ -1,0 +1,338 @@
+/*
+ * WelcomeBikers static site styles
+ *
+ * This stylesheet defines a simple dark theme with red accents to
+ * mirror the look and feel of the original Creatium‑powered site.
+ * All styles are self‑contained to avoid external dependencies.
+ */
+
+/* Reset and global styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  color: #f5f5f5;
+  background-color: #0a0a0a;
+}
+
+a {
+  color: #eb222d;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+a:hover {
+  color: #ff4c57;
+}
+
+/* Hero section */
+header.hero {
+  position: relative;
+  background-image: url("../images/isaac-mitchell-n1PVZb71EB4-unsplash.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  padding: 4rem 1rem 6rem;
+  overflow: hidden;
+}
+
+/* Dark overlay to improve contrast on top of the hero image */
+header.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 0;
+}
+
+/* Navigation */
+header.hero nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+header.hero nav .logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+header.hero nav ul {
+  list-style: none;
+  display: flex;
+}
+
+header.hero nav li + li {
+  margin-left: 1.5rem;
+}
+
+header.hero nav li a {
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* Hero content */
+header.hero .hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin-top: 4rem;
+}
+
+header.hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  color: #eb222d;
+}
+
+header.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  color: #f5f5f5;
+}
+
+header.hero .btn {
+  display: inline-block;
+  background-color: #eb222d;
+  color: #ffffff;
+  padding: 0.8rem 1.5rem;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: background-color 0.2s ease-in-out;
+}
+
+header.hero .btn:hover {
+  background-color: #ff4c57;
+}
+
+header.hero .hero-phone {
+  position: absolute;
+  right: 10%;
+  bottom: -2rem;
+  width: 300px;
+  max-width: 40%;
+  z-index: 1;
+}
+
+/* Feature section on home page */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  padding: 3rem 1rem;
+  background-color: #111111;
+}
+
+.feature {
+  background-color: #1a1a1a;
+  padding: 2rem;
+  border-radius: 8px;
+  text-align: center;
+  transition: transform 0.2s ease-in-out;
+}
+
+.feature:hover {
+  transform: translateY(-4px);
+}
+
+.feature img {
+  width: 100px;
+  height: auto;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+}
+
+.feature h2 {
+  color: #eb222d;
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+}
+
+.feature p {
+  font-size: 0.9rem;
+  color: #dddddd;
+}
+
+/* About app sections */
+.section {
+  display: flex;
+  align-items: center;
+  padding: 4rem 1rem;
+  gap: 3rem;
+}
+
+.section:nth-child(even) {
+  flex-direction: row-reverse;
+  background-color: #111111;
+}
+
+.section img {
+  width: 300px;
+  max-width: 40%;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.section .text {
+  max-width: 600px;
+}
+
+.section .text h2 {
+  color: #eb222d;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+}
+
+.section .text h3 {
+  color: #ffffff;
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  font-weight: normal;
+}
+
+.section .text p {
+  font-size: 1rem;
+  color: #dddddd;
+  margin-bottom: 1rem;
+}
+
+.section .text .btn {
+  display: inline-block;
+  background-color: #eb222d;
+  color: #ffffff;
+  padding: 0.6rem 1.2rem;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.section .text .btn:hover {
+  background-color: #ff4c57;
+}
+
+/* FAQ page */
+.faq {
+  padding: 3rem 1rem;
+  max-width: 800px;
+  margin: auto;
+}
+
+.faq h1 {
+  color: #eb222d;
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.faq details {
+  background-color: #1a1a1a;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border-radius: 4px;
+}
+
+.faq summary {
+  font-weight: bold;
+  color: #eb222d;
+  cursor: pointer;
+  outline: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::before {
+  content: "+ ";
+}
+
+.faq details[open] summary::before {
+  content: "− ";
+}
+
+.faq p {
+  margin-top: 0.5rem;
+  color: #dddddd;
+}
+
+/* Events page */
+.events {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.events h1 {
+  color: #eb222d;
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.events p {
+  color: #dddddd;
+  font-size: 1.2rem;
+}
+
+/* Footer */
+footer {
+  background-color: #111111;
+  color: #777777;
+  text-align: center;
+  padding: 2rem 1rem;
+  font-size: 0.9rem;
+}
+
+footer a {
+  color: #eb222d;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  header.hero h1 {
+    font-size: 2.2rem;
+  }
+  header.hero p {
+    font-size: 1rem;
+  }
+  header.hero .hero-phone {
+    width: 200px;
+    right: 2rem;
+    bottom: -1rem;
+  }
+  .section {
+    flex-direction: column;
+    text-align: center;
+  }
+  .section:nth-child(even) {
+    flex-direction: column;
+  }
+  .section img {
+    max-width: 80%;
+    margin: 0 auto 2rem;
+  }
+  .section .text {
+    max-width: 100%;
+  }
+  .features {
+    grid-template-columns: 1fr;
+  }
+}
